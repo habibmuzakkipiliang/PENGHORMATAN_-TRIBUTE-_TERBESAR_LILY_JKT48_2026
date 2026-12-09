@@ -1259,21 +1259,41 @@ a {
   }
 }
 
-/* Mobile: sembunyikan menu teks, sisakan brand + tombol tema */
+/* Mobile: menu dipindah ke baris kedua sebagai deretan yang bisa digeser
+   (tanpa JavaScript) agar navigasi tetap bisa dipakai di layar kecil. */
 @media (max-width: 899.98px) {
   html {
-    scroll-padding-top: 120px;
+    scroll-padding-top: 150px; /* navbar kini lebih tinggi karena 2 baris */
   }
 
   .nav-links {
-    display: none;
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    padding-bottom: 0.2rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none; /* Chrome / Edge / Safari */
+  }
+
+  /* Tiap tautan jadi chip yang tidak menyusut saat digeser */
+  .nav-links a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border: 1px solid var(--hairline);
+    background: var(--card-bg);
   }
 }
 
-/* Ponsel kecil: navbar dua baris agar tombol tema tidak berdesakan */
+/* Ponsel kecil: navbar tiga baris agar tombol tema & menu tidak berdesakan */
 @media (max-width: 575.98px) {
   html {
-    scroll-padding-top: 160px;
+    scroll-padding-top: 200px;
   }
 
   .nav-shell {
